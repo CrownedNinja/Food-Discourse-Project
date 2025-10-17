@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communication - Food Discourse Communities</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.8;
+            color: #2d3e2d;
+            background: linear-gradient(135deg, #fafafa 0%, #f0f7f0 100%);
+            position: relative;
+            overflow-x: hidden;
+            font-size: 14px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(168, 213, 168, 0.15), transparent);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            z-index: -1;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(45, 106, 45, 0.08), transparent);
+            border-radius: 50%;
+            bottom: -300px;
+            left: -300px;
+            z-index: -1;
+            animation: float 25s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(50px, 50px) scale(1.1);
+            }
+        }
+
+        nav {
+            background: linear-gradient(135deg, #1a4d1a 0%, #2d6b2d 50%, #1a4d1a 100%);
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            position: relative;
+        }
+
+        nav::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent);
+            border-radius: 50%;
+            top: -150px;
+            right: 10%;
+            animation: pulse 8s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.5;
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-title {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.4rem 1.2rem;
+            display: block;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .nav-link:hover {
+            color: #a8d5a8;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, rgba(45, 106, 45, 0.9), rgba(26, 77, 26, 0.85)),
+                        url('https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=1600') center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(168, 213, 168, 0.2), transparent);
+            border-radius: 50%;
+            top: -100px;
+            left: 10%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent);
+            border-radius: 50%;
+            bottom: -150px;
+            right: 10%;
+            animation: float 18s infinite ease-in-out reverse;
+        }
+
+        .hero-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 2rem;
+            z-index: 2;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(168, 213, 168, 0.2), rgba(77, 154, 77, 0.1));
+            border-radius: 50%;
+            top: 10%;
+            left: -100px;
+            z-index: -1;
+            filter: blur(60px);
+        }
+
+        .container::after {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(61, 127, 62, 0.15), rgba(168, 213, 168, 0.1));
+            border-radius: 50%;
+            bottom: 20%;
+            right: -100px;
+            z-index: -1;
+            filter: blur(70px);
+        }
+
+        .content-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 253, 248, 0.9) 100%);
+            padding: 3rem 2.5rem;
+            margin: 2.5rem 0;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(168, 213, 168, 0.3), transparent);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+            transition: all 0.4s ease;
+        }
+
+        .content-section::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(77, 154, 77, 0.15), transparent);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            bottom: -80px;
+            left: -80px;
+            animation: morph 15s infinite ease-in-out;
+        }
+
+        @keyframes morph {
+            0%, 100% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            }
+            50% {
+                border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+            }
+        }
+
+        .content-section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .content-section:hover::before {
+            transform: scale(1.5);
+            opacity: 0.5;
+        }
+
+        .content-section h2 {
+            color: #1a4d1a;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 1rem;
+            z-index: 1;
+        }
+
+        .content-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #3d7f3e, #a8d5a8);
+        }
+
+        .content-section h3 {
+            color: #3d7f3e;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #2d3e2d;
+            position: relative;
+            z-index: 1;
+            margin: 1rem 0;
+        }
+
+        .image-box {
+            position: relative;
+            margin: 2rem auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            z-index: 1;
+            max-width: 600px;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .image-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 40%, rgba(77, 154, 77, 0.3) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .column {
+            background: linear-gradient(135deg, #f8fdf8 0%, #ffffff 50%, #f8fdf8 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(168, 213, 168, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .column::before {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(168, 213, 168, 0.2), transparent);
+            border-radius: 50%;
+            top: -20px;
+            right: -20px;
+        }
+
+        .column:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-color: rgba(77, 154, 77, 0.5);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1a4d1a 0%, #0d260d 50%, #1a4d1a 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            margin-top: 4rem;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            font-size: 14px;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(168, 213, 168, 0.15), transparent);
+            border-radius: 50%;
+            top: -100px;
+            left: 10%;
+        }
+
+        footer::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(168, 213, 168, 0.1), transparent);
+            border-radius: 50%;
+            bottom: -80px;
+            right: 15%;
+        }
+
+        footer p {
+            margin: 0.3rem 0;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="nav-title">Saurav Krishna</div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="index.html">Home</a></li>
+                <li><a class="nav-link" href="communication.html">Communication</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <div class="hero-icon">💬</div>
+            <h1>Communication</h1>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="content-section">
+            <h2>Specialized Language</h2>
+            <p class="content-text">Across the many different groups in food discourse communities, they use their own terminologies and language to communicate their ideas with each other. Professionals like cooks and chefs might use words to indicate their techniques or tools as they cook. Similarly, laborers like farmers may also have their own language to describe their farming techniques and equipment. On the other hand, there are also terms for groups of people, like how some people in these communities who just enjoy food and desire to learn more are called 'foodies.'</p>
+            
+            <div class="image-box">
+                <img src="https://i.imgur.com/0emO2JK.png" alt="Uprooted: Recovering the Legacy of the Places We've Left Behind by Grace Olmstead">
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Audience and Communication</h2>
+            <div class="two-column">
+                <div class="column">
+                    <h3>Target Audience</h3>
+                    <p class="content-text">The audience are the people who live in urban areas, the people who need to see the nature of the work to truly understand the problems. If the people in these urban areas were to realize the terrible conditions for farmers, with their support, local farms could be successful once more with economical support and increased wages.</p>
+                </div>
+                <div class="column">
+                    <h3>Message Goals</h3>
+                    <p class="content-text">They want their audience to understand what effort that goes into the food they purchase at supermarkets or restaurants without a second thought. The communities want them to learn about the unfair and unsafe conditions in which their food is created. Even a simple understanding would help the cause of moving towards better conditions for the unfortunate farmers and agricultural workers who are treated unfairly.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>How They Share Information</h2>
+            <p class="content-text">They use a diverse range of media to share their ideas; they use books, articles, and even magazines through large publishers to communicate. Additionally, people without the connections or ability to write these can just go online and write a blog or create a social media post. In more physical ways, they hold protests and gatherings to discuss among themselves and others their way of thinking.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Saurav Krishna | ENG-1301 | Food Discourse Communities</p>
+    </footer>
+</body>
+</html>
